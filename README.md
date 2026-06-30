@@ -11,55 +11,97 @@ npm start
 
 Server runs on port 3000 (set `PORT` env to override).
 
-## Deploy on Railway
+## Deploy
 
-### Option 1: Deploy from GitHub (Recommended)
+This API is deployable on **Railway**, **Render**, **Vercel**, and **Netlify**. Pick any platform below.
+
+---
+
+### Railway
 
 1. Go to [railway.app](https://railway.app) and sign in with GitHub
 2. Click **New Project** > **Deploy from GitHub repo**
 3. Select this repository (`dgvdfcbgftbfg`)
 4. Railway auto-detects Node.js via Nixpacks and deploys
-5. Go to **Settings** > **Networking** > click **Generate Domain** to get a public URL
-6. Your API will be live at `https://your-app.up.railway.app/api/results`
+5. Go to **Settings** > **Networking** > click **Generate Domain**
+6. API live at `https://your-app.up.railway.app/api/results`
 
-### Option 2: Deploy with Dockerfile
+**Or use the CLI:**
+```bash
+npm i -g @railway/cli
+railway login
+railway init
+railway up
+railway domain
+```
 
-1. Go to [railway.app](https://railway.app) and sign in with GitHub
-2. Click **New Project** > **Deploy from GitHub repo**
-3. Select this repository
-4. Railway will detect the `Dockerfile` and use it to build
-5. Generate a public domain in **Settings** > **Networking**
+---
 
-### Option 3: Deploy with Railway CLI
+### Render
 
-1. Install the CLI:
-   ```bash
-   npm i -g @railway/cli
-   ```
-2. Login:
-   ```bash
-   railway login
-   ```
-3. Initialize (from project root):
-   ```bash
-   railway init
-   ```
-4. Deploy:
-   ```bash
-   railway up
-   ```
-5. Add a public domain:
-   ```bash
-   railway domain
-   ```
+1. Go to [render.com](https://render.com) and sign in with GitHub
+2. Click **New** > **Web Service**
+3. Connect this repository
+4. Render auto-detects from `render.yaml` — or set manually:
+   - **Build Command:** `npm install`
+   - **Start Command:** `node src/server.js`
+5. Choose **Free** plan
+6. Click **Create Web Service**
+7. API live at `https://your-app.onrender.com/api/results`
+
+> Note: Free tier spins down after 15 min of inactivity. First request after spin-down takes ~30s.
+
+---
+
+### Vercel
+
+1. Go to [vercel.com](https://vercel.com) and sign in with GitHub
+2. Click **Add New** > **Project**
+3. Import this repository
+4. Vercel detects `vercel.json` automatically — no config needed
+5. Click **Deploy**
+6. API live at `https://your-app.vercel.app/api/results`
+
+**Or use the CLI:**
+```bash
+npm i -g vercel
+vercel login
+vercel          # follow prompts
+```
+
+> Vercel runs the API as serverless functions via `api/index.js`. All `/api/*` routes work the same.
+
+---
+
+### Netlify
+
+1. Go to [netlify.com](https://netlify.com) and sign in with GitHub
+2. Click **Add new site** > **Import an existing project**
+3. Connect this repository
+4. Netlify detects `netlify.toml` automatically — or set manually:
+   - **Build Command:** `npm install`
+   - **Publish directory:** leave empty
+5. Click **Deploy site**
+6. API live at `https://your-app.netlify.app/api/results`
+
+**Or use the CLI:**
+```bash
+npm i -g netlify-cli
+netlify login
+netlify deploy --prod
+```
+
+> Netlify wraps the Express app as a serverless function via `serverless-http`. All `/api/*` routes are redirected to the function.
+
+---
 
 ### Environment Variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `PORT` | `3000` | Port to listen on (Railway sets this automatically) |
+| `PORT` | `3000` | Port (Railway/Render set this automatically; Vercel/Netlify ignore it) |
 
-No other env vars are needed — Railway injects `PORT` automatically.
+No other env vars needed.
 
 ## Endpoints
 
